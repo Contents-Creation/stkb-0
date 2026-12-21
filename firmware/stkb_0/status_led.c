@@ -1,3 +1,4 @@
+// Copyright 2026 Contents Creation (@Contents-Creation)
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "stkb_0.h"
 #include "ws2812.h"

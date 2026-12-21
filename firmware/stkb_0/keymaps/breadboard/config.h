@@ -1,3 +1,5 @@
+// Copyright 2026 Contents Creation (@Contents-Creation)
+// SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 // ブレッドボード試験用:状態LEDの代わりにRP2040-Zero本体のRGB LED(GP16)を光らせる
 #undef WS2812_DI_PIN

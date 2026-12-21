@@ -1,3 +1,4 @@
+// Copyright 2026 Contents Creation (@Contents-Creation)
 // SPDX-License-Identifier: GPL-2.0-or-later
 // スティック:ADC読み取り → ノイズ取り → 中心 → 範囲 → 出力
 //   アナログ:好みの反転 → 遊び → 感度 → ゲームパッドの軸

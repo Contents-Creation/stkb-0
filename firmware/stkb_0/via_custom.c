@@ -1,7 +1,8 @@
+// Copyright 2026 Contents Creation (@Contents-Creation)
 // SPDX-License-Identifier: GPL-2.0-or-later
 // 設定画面・VIAとのやりとり(VIAの「カスタム値」命令、チャンネル0)
 //   data = [命令, チャンネル, 値の番号, 値...]。2バイトの値は [上位, 下位]
-//   値の番号の一覧は CLAUDE.md の「設定のやりとり」と、VIA定義JSON(firmware/stkb-0_via-definition.json)にそろえる
+//   値の番号の一覧は README.md の「設定ツールと本体のやりとり」と、VIA定義JSON(firmware/stkb-0_via-definition.json)にそろえる
 #include "stkb_0.h"
 
 #ifdef VIA_ENABLE
