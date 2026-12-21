@@ -4422,10 +4422,10 @@
         pfMethod: "切り替え方", pmKey: "キーを割り当てる", pmCombo: "同時に押す", pmHold: "長押し",
         pmKeyHint: "キー画面で、好きなキーに「次のプロファイルへ」や「プロファイル1へ」を割り当ててください。「プロファイル・スティック」の中にあります。",
         pmKeyGo: "キー画面を開く", pmKeyGoToast: "割り当てたいキーを図で選んで、「プロファイル・スティック」を開いてください",
-        pmComboHint: "同時に押すキーを、2つか3つ選んでください。全部そろった瞬間に、次のプロファイルへ切り替わります。",
-        pmComboNote: "選んだキーも通常通り入力されます。修飾キー（Shift・Ctrl・Alt）の組み合わせがおすすめです。", pmComboNeed: "あと{n}つ選んでください。", pmComboMax: "選べるのは3つまでです。",
+        pmComboHint: "同時に押すキーを、2つか3つ選んでください。\n全部そろった瞬間に、次のプロファイルへ切り替わります。",
+        pmComboNote: "選んだキーも通常通り入力されます。\n修飾キー（Shift・Ctrl・Alt）の組み合わせがおすすめです。", pmComboNeed: "あと{n}つ選んでください。", pmComboMax: "選べるのは3つまでです。",
         pmHoldHint: "長押しするキーを1つ選んでください。",
-        pmHoldNote: "短く押すと通常通り入力され、長押しするとプロファイルが切り替わります。親指側のキーやスティックの押し込みなど、押したままにしないキーがおすすめです。",
+        pmHoldNote: "短く押すと通常通り入力され、長押しするとプロファイルが切り替わります。\nスティックの押し込みなど、押したままにしないキーがおすすめです。",
         pmHoldTime: "長押しの時間",
         pfCount: "切り替えで使うプロファイル", pfCountDesc: "オンにしたプロファイルのみが切り替え（前・次）の対象になります。", pfCountMin: "1つはオンにしてください", aProfCombo: "このキーは、プロファイルの切り替え（同時押し）にも使っています。", aProfHold: "このキーは、長押しでプロファイルを切り替えます。", aProfOpen: "切り替え方の設定", pfAllNote: "プロファイルの切替キーは、すべてのプロファイルの同じキーに割り当てられます。",
         pfLeftOthers: "プロファイル{n}では、このキーは「{v}」のままです", assignedAll: "すべてのプロファイルで、このキーを「{v}」にしました", on: "オン", off: "オフ",
@@ -4512,9 +4512,9 @@
         pmKeyHint: "On the Keys screen, assign “Next profile” or “Profile 1” etc. to any key. They are in “Profile & stick”.",
         pmKeyGo: "Open the Keys screen", pmKeyGoToast: "Select a key in the picture, then open “Profile & stick”",
         pmComboHint: "Choose 2 or 3 keys to press together. When all are down, it switches to the next profile.",
-        pmComboNote: "These keys are still sent as usual. A combination of modifier keys (Shift, Ctrl, Alt) works best.", pmComboNeed: "Choose {n} more.", pmComboMax: "Up to 3 keys.",
+        pmComboNote: "These keys are still sent as usual.\nA combination of modifier keys (Shift, Ctrl, Alt) works best.", pmComboNeed: "Choose {n} more.", pmComboMax: "Up to 3 keys.",
         pmHoldHint: "Choose 1 key to hold.",
-        pmHoldNote: "A short press types the key as usual; a long press switches profiles. Keys you don't hold down, like the thumb key or the stick press, work best.",
+        pmHoldNote: "A short press types the key as usual; a long press switches profiles.\nKeys you don't hold down, like the stick press, work best.",
         pmHoldTime: "Hold time",
         pfCount: "Profiles to switch between", pfCountDesc: "Only the profiles that are on are included when switching (previous / next).", pfCountMin: "Keep at least one on", aProfCombo: "This key is also used to switch profiles (pressed together).", aProfHold: "Holding this key switches profiles.", aProfOpen: "Switching settings", pfAllNote: "Profile keys are assigned to the same key in every profile.",
         pfLeftOthers: "In profile {n}, this key is still “{v}”", assignedAll: "Set this key to “{v}” in every profile", on: "On", off: "Off",
@@ -5048,8 +5048,8 @@
       const combo = p.combo.filter(Boolean), need = Math.max(0, 2 - combo.length);
       let panel = "";
       if (p.method === 0) panel = `<p class="small">${esc(t("pmKeyHint"))}</p><button class="btn compact raised" id="btnGoKeys">${esc(t("pmKeyGo"))}</button>`;
-      if (p.method === 1) panel = `<p class="small">${esc(t("pmComboHint"))}</p><div id="pfDev"></div><p class="small" style="margin-top:8px">${esc(need ? t("pmComboNeed", { n: need }) : t("pmComboNote"))}</p>`;
-      if (p.method === 2) panel = `<p class="small">${esc(t("pmHoldHint"))}</p><div id="pfDev"></div><p class="small" style="margin-top:8px">${esc(t("pmHoldNote"))}</p>
+      if (p.method === 1) panel = `<p class="small" style="white-space:pre-line">${esc(t("pmComboHint"))}</p><div id="pfDev"></div><p class="small" style="margin-top:8px;white-space:pre-line">${esc(need ? t("pmComboNeed", { n: need }) : t("pmComboNote"))}</p>`;
+      if (p.method === 2) panel = `<p class="small">${esc(t("pmHoldHint"))}</p><div id="pfDev"></div><p class="small" style="margin-top:8px;white-space:pre-line">${esc(t("pmHoldNote"))}</p>
         <div class="row col" style="text-align:left;margin-top:6px"><div>${esc(t("pmHoldTime"))}</div><div class="slider-line"><input type="range" id="rHold" min="3" max="30" step="1"><span class="val" id="vHold"></span></div></div>`;
       const lamps = [0, 1, 2, 3].map(i => {
         const L = p.lamps[i];
