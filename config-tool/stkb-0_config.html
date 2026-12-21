@@ -69,6 +69,7 @@
       --dev-key-text: #1d1d1f;
       --dev-ring: #d2d2d7;
       /* 本体のランプ(アナログ=青、キーとして=緑) */
+      --dot-in: inset 0 0 2px rgba(0, 0, 0, .32), inset 0 0 0 .5px rgba(0, 0, 0, .12);
       --lamp-off: #c7c7cc;
       --lamp-blue: #2f8cff;
       --lamp-green: #31c43a;
@@ -132,6 +133,7 @@
       --dev-key-stroke: rgba(255, 255, 255, .12);
       --dev-key-text: #f5f5f7;
       --dev-ring: #3a3a3c;
+      --dot-in: inset 0 0 0 0 transparent;
       --lamp-off: #4a4a4d;
       --lamp-blue: #4aa0ff;
       --lamp-green: #45d64e;
@@ -3376,7 +3378,8 @@
       height: 10px;
       border-radius: 50%;
       background: var(--pc, var(--lamp-off));
-      box-shadow: 0 0 6px var(--pc, transparent);
+      /* 内側の薄い影(ライトだけ):白や淡い色でも丸の形が分かるように */
+      box-shadow: var(--dot-in), 0 0 6px var(--pc, transparent);
       flex: none;
     }
 
