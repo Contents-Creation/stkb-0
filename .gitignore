@@ -1,0 +1,20 @@
+# OS・OneDriveが作るファイル
+desktop.ini
+Thumbs.db
+.DS_Store
+~$*
+*.tmp
+
+# QMKのビルドで出る一時ファイル(ビルドは C:\qmk_firmware で行うので通常は出ない)
+.build/
+*.elf
+*.bin
+*.hex
+*.map
+
+# エディタ
+.vscode/
+
+# 公開しない資料(フォルダには置いて使う。gitでは記録しない)
+CLAUDE.md
+config-tool/stkb-0_design-system.md

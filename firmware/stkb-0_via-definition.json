@@ -1,0 +1,768 @@
+{
+  "name": "STKB-0",
+  "vendorId": "0xFEED",
+  "productId": "0x5301",
+  "matrix": {
+    "rows": 1,
+    "cols": 17
+  },
+  "keycodes": [],
+  "customKeycodes": [
+    {
+      "name": "Stick\nMode",
+      "title": "スティックの入力方式の切替(ゲームパッド→キー→マウス)",
+      "shortName": "SMode"
+    },
+    {
+      "name": "Prof\nNext",
+      "title": "次のプロファイルへ",
+      "shortName": "PNext"
+    },
+    {
+      "name": "Prof\n1",
+      "title": "プロファイル1へ",
+      "shortName": "P1"
+    },
+    {
+      "name": "Prof\n2",
+      "title": "プロファイル2へ",
+      "shortName": "P2"
+    },
+    {
+      "name": "Prof\n3",
+      "title": "プロファイル3へ",
+      "shortName": "P3"
+    },
+    {
+      "name": "Prof\n4",
+      "title": "プロファイル4へ",
+      "shortName": "P4"
+    },
+    {
+      "name": "Prof\nPrev",
+      "title": "前のプロファイルへ",
+      "shortName": "PPrev"
+    }
+  ],
+  "menus": [
+    {
+      "label": "スティック",
+      "content": [
+        {
+          "label": "スティックの動き",
+          "content": [
+            {
+              "label": "スティックの使い方",
+              "type": "dropdown",
+              "options": [
+                [
+                  "ゲームパッドモード",
+                  0
+                ],
+                [
+                  "キーボードモード",
+                  1
+                ],
+                [
+                  "マウスモード",
+                  2
+                ]
+              ],
+              "content": [
+                "id_stkb_mode",
+                0,
+                1
+              ]
+            },
+            {
+              "label": "反応しない範囲（%）",
+              "showIf": "{id_stkb_mode} != 1",
+              "type": "range",
+              "options": [
+                0,
+                50
+              ],
+              "content": [
+                "id_stkb_deadzone",
+                0,
+                2
+              ]
+            },
+            {
+              "label": "感度（%）",
+              "showIf": "{id_stkb_mode} != 1",
+              "type": "range",
+              "options": [
+                50,
+                250
+              ],
+              "content": [
+                "id_stkb_sensitivity",
+                0,
+                3
+              ]
+            },
+            {
+              "label": "左右を反対にする",
+              "showIf": "{id_stkb_mode} != 1",
+              "type": "toggle",
+              "content": [
+                "id_stkb_invert_x",
+                0,
+                4
+              ]
+            },
+            {
+              "label": "上下を反対にする",
+              "showIf": "{id_stkb_mode} != 1",
+              "type": "toggle",
+              "content": [
+                "id_stkb_invert_y",
+                0,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "label": "キー入力",
+          "content": [
+            {
+              "label": "入力位置（%）",
+              "type": "range",
+              "options": [
+                10,
+                95
+              ],
+              "content": [
+                "id_stkb_wasd_on",
+                0,
+                6
+              ]
+            },
+            {
+              "label": "解除位置（%）",
+              "type": "range",
+              "options": [
+                5,
+                90
+              ],
+              "content": [
+                "id_stkb_wasd_off",
+                0,
+                7
+              ]
+            },
+            {
+              "label": "上に倒したときのキー",
+              "type": "keycode",
+              "content": [
+                "id_stkb_key_up",
+                0,
+                9
+              ]
+            },
+            {
+              "label": "左に倒したときのキー",
+              "type": "keycode",
+              "content": [
+                "id_stkb_key_left",
+                0,
+                10
+              ]
+            },
+            {
+              "label": "下に倒したときのキー",
+              "type": "keycode",
+              "content": [
+                "id_stkb_key_down",
+                0,
+                11
+              ]
+            },
+            {
+              "label": "右に倒したときのキー",
+              "type": "keycode",
+              "content": [
+                "id_stkb_key_right",
+                0,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "label": "調整",
+          "content": [
+            {
+              "label": "状態",
+              "type": "label",
+              "content": [
+                "id_stkb_calib_state",
+                0,
+                21
+              ]
+            },
+            {
+              "label": "調整を始める（手を離して押す）",
+              "type": "button",
+              "options": [
+                1
+              ],
+              "content": [
+                "id_stkb_calib_start",
+                0,
+                20
+              ]
+            },
+            {
+              "label": "保存する",
+              "type": "button",
+              "options": [
+                2
+              ],
+              "content": [
+                "id_stkb_calib_save",
+                0,
+                20
+              ]
+            },
+            {
+              "label": "やめる",
+              "type": "button",
+              "options": [
+                3
+              ],
+              "content": [
+                "id_stkb_calib_cancel",
+                0,
+                20
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "プロファイル",
+      "content": [
+        {
+          "label": "プロファイル",
+          "content": [
+            {
+              "label": "使っているプロファイル",
+              "type": "dropdown",
+              "options": [
+                [
+                  "プロファイル1",
+                  0
+                ],
+                [
+                  "プロファイル2",
+                  1
+                ],
+                [
+                  "プロファイル3",
+                  2
+                ],
+                [
+                  "プロファイル4",
+                  3
+                ]
+              ],
+              "content": [
+                "id_stkb_profile",
+                0,
+                50
+              ]
+            },
+            {
+              "label": "プロファイル1を切り替えで使う",
+              "type": "toggle",
+              "content": [
+                "id_stkb_prof_use1",
+                0,
+                65
+              ]
+            },
+            {
+              "label": "プロファイル2を切り替えで使う",
+              "type": "toggle",
+              "content": [
+                "id_stkb_prof_use2",
+                0,
+                66
+              ]
+            },
+            {
+              "label": "プロファイル3を切り替えで使う",
+              "type": "toggle",
+              "content": [
+                "id_stkb_prof_use3",
+                0,
+                67
+              ]
+            },
+            {
+              "label": "プロファイル4を切り替えで使う",
+              "type": "toggle",
+              "content": [
+                "id_stkb_prof_use4",
+                0,
+                68
+              ]
+            }
+          ]
+        },
+        {
+          "label": "切り替え方",
+          "content": [
+            {
+              "label": "切り替え方",
+              "type": "dropdown",
+              "options": [
+                [
+                  "キーに割り当てたときだけ",
+                  0
+                ],
+                [
+                  "同時押し",
+                  1
+                ],
+                [
+                  "長押し",
+                  2
+                ]
+              ],
+              "content": [
+                "id_stkb_prof_method",
+                0,
+                52
+              ]
+            },
+            {
+              "label": "同時押しのキー1",
+              "showIf": "{id_stkb_prof_method} == 1",
+              "type": "dropdown",
+              "options": [
+                [
+                  "使わない",
+                  0
+                ],
+                [
+                  "K1",
+                  1
+                ],
+                [
+                  "K2",
+                  2
+                ],
+                [
+                  "K3",
+                  3
+                ],
+                [
+                  "K4",
+                  4
+                ],
+                [
+                  "K5",
+                  5
+                ],
+                [
+                  "K6",
+                  6
+                ],
+                [
+                  "K7",
+                  7
+                ],
+                [
+                  "K8",
+                  8
+                ],
+                [
+                  "K9",
+                  9
+                ],
+                [
+                  "K10",
+                  10
+                ],
+                [
+                  "K11",
+                  11
+                ],
+                [
+                  "K12",
+                  12
+                ],
+                [
+                  "K13（小指・上）",
+                  13
+                ],
+                [
+                  "K14（小指・中）",
+                  14
+                ],
+                [
+                  "K15（小指・下）",
+                  15
+                ],
+                [
+                  "K16（T2）",
+                  16
+                ],
+                [
+                  "K17（スティック押し込み）",
+                  17
+                ]
+              ],
+              "content": [
+                "id_stkb_prof_combo1",
+                0,
+                53
+              ]
+            },
+            {
+              "label": "同時押しのキー2",
+              "showIf": "{id_stkb_prof_method} == 1",
+              "type": "dropdown",
+              "options": [
+                [
+                  "使わない",
+                  0
+                ],
+                [
+                  "K1",
+                  1
+                ],
+                [
+                  "K2",
+                  2
+                ],
+                [
+                  "K3",
+                  3
+                ],
+                [
+                  "K4",
+                  4
+                ],
+                [
+                  "K5",
+                  5
+                ],
+                [
+                  "K6",
+                  6
+                ],
+                [
+                  "K7",
+                  7
+                ],
+                [
+                  "K8",
+                  8
+                ],
+                [
+                  "K9",
+                  9
+                ],
+                [
+                  "K10",
+                  10
+                ],
+                [
+                  "K11",
+                  11
+                ],
+                [
+                  "K12",
+                  12
+                ],
+                [
+                  "K13（小指・上）",
+                  13
+                ],
+                [
+                  "K14（小指・中）",
+                  14
+                ],
+                [
+                  "K15（小指・下）",
+                  15
+                ],
+                [
+                  "K16（T2）",
+                  16
+                ],
+                [
+                  "K17（スティック押し込み）",
+                  17
+                ]
+              ],
+              "content": [
+                "id_stkb_prof_combo2",
+                0,
+                54
+              ]
+            },
+            {
+              "label": "同時押しのキー3",
+              "showIf": "{id_stkb_prof_method} == 1",
+              "type": "dropdown",
+              "options": [
+                [
+                  "使わない",
+                  0
+                ],
+                [
+                  "K1",
+                  1
+                ],
+                [
+                  "K2",
+                  2
+                ],
+                [
+                  "K3",
+                  3
+                ],
+                [
+                  "K4",
+                  4
+                ],
+                [
+                  "K5",
+                  5
+                ],
+                [
+                  "K6",
+                  6
+                ],
+                [
+                  "K7",
+                  7
+                ],
+                [
+                  "K8",
+                  8
+                ],
+                [
+                  "K9",
+                  9
+                ],
+                [
+                  "K10",
+                  10
+                ],
+                [
+                  "K11",
+                  11
+                ],
+                [
+                  "K12",
+                  12
+                ],
+                [
+                  "K13（小指・上）",
+                  13
+                ],
+                [
+                  "K14（小指・中）",
+                  14
+                ],
+                [
+                  "K15（小指・下）",
+                  15
+                ],
+                [
+                  "K16（T2）",
+                  16
+                ],
+                [
+                  "K17（スティック押し込み）",
+                  17
+                ]
+              ],
+              "content": [
+                "id_stkb_prof_combo3",
+                0,
+                55
+              ]
+            },
+            {
+              "label": "長押しのキー",
+              "showIf": "{id_stkb_prof_method} == 2",
+              "type": "dropdown",
+              "options": [
+                [
+                  "使わない",
+                  0
+                ],
+                [
+                  "K1",
+                  1
+                ],
+                [
+                  "K2",
+                  2
+                ],
+                [
+                  "K3",
+                  3
+                ],
+                [
+                  "K4",
+                  4
+                ],
+                [
+                  "K5",
+                  5
+                ],
+                [
+                  "K6",
+                  6
+                ],
+                [
+                  "K7",
+                  7
+                ],
+                [
+                  "K8",
+                  8
+                ],
+                [
+                  "K9",
+                  9
+                ],
+                [
+                  "K10",
+                  10
+                ],
+                [
+                  "K11",
+                  11
+                ],
+                [
+                  "K12",
+                  12
+                ],
+                [
+                  "K13（小指・上）",
+                  13
+                ],
+                [
+                  "K14（小指・中）",
+                  14
+                ],
+                [
+                  "K15（小指・下）",
+                  15
+                ],
+                [
+                  "K16（T2）",
+                  16
+                ],
+                [
+                  "K17（スティック押し込み）",
+                  17
+                ]
+              ],
+              "content": [
+                "id_stkb_prof_holdkey",
+                0,
+                56
+              ]
+            },
+            {
+              "label": "長押しの時間（0.1秒）",
+              "showIf": "{id_stkb_prof_method} == 2",
+              "type": "range",
+              "options": [
+                3,
+                30
+              ],
+              "content": [
+                "id_stkb_prof_holdtim",
+                0,
+                57
+              ]
+            }
+          ]
+        },
+        {
+          "label": "ランプ（使っているプロファイル）",
+          "content": [
+            {
+              "label": "ランプの色",
+              "type": "dropdown",
+              "options": [
+                [
+                  "デフォルト（スティックの使い方の色）",
+                  0
+                ],
+                [
+                  "プロファイルの色",
+                  1
+                ]
+              ],
+              "content": [
+                "id_stkb_lamp_mode",
+                0,
+                58
+              ]
+            },
+            {
+              "label": "プロファイルの色",
+              "showIf": "{id_stkb_lamp_mode} == 1",
+              "type": "color",
+              "content": [
+                "id_stkb_lamp_color",
+                0,
+                59
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "本体",
+      "content": [
+        {
+          "label": "ランプ",
+          "content": [
+            {
+              "label": "明るさ",
+              "type": "range",
+              "options": [
+                0,
+                255
+              ],
+              "content": [
+                "id_stkb_led",
+                0,
+                8
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layouts": {
+    "keymap": [
+      [{"x": 1}, "0,0", "0,1", "0,2"],
+      [{"y": -0.25}, "0,12"],
+      [{"y": -0.75, "x": 1}, "0,3", "0,4", "0,5"],
+      [{"y": -0.5, "x": 4.25}, "0,15"],
+      [{"y": -0.75}, "0,13"],
+      [{"y": -0.75, "x": 1}, "0,6", "0,7", "0,8"],
+      [{"y": -0.25}, "0,14"],
+      [{"y": -0.75, "x": 1}, "0,9", "0,10", "0,11"],
+      [{"y": -0.5, "x": 4.25}, "0,16"]
+    ]
+  }
+}

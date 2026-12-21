@@ -1,0 +1,50 @@
+{
+    "manufacturer": "Contents Creation",
+    "keyboard_name": "STKB-0",
+    "maintainer": "Contents-Creation",
+    "processor": "RP2040",
+    "bootloader": "rp2040",
+    "board": "GENERIC_RP_RP2040",
+    "usb": {
+        "vid": "0xFEED",
+        "pid": "0x5301",
+        "device_version": "0.9.6"
+    },
+    "features": {
+        "bootmagic": true,
+        "extrakey": true,
+        "nkro": false
+    },
+    "debounce": 5,
+    "build": {
+        "debounce_type": "sym_eager_pk"
+    },
+    "matrix_pins": {
+        "direct": [
+            ["GP4", "GP2", "GP0", "GP6", "GP5", "GP3", "GP10", "GP9", "GP8", "GP13", "GP15", "GP29", "GP7", "GP11", "GP12", "GP1", "GP28"]
+        ]
+    },
+    "layouts": {
+        "LAYOUT": {
+            "layout": [
+                {"label": "K1",    "matrix": [0, 0],  "x": 1, "y": 0},
+                {"label": "K2",    "matrix": [0, 1],  "x": 2, "y": 0},
+                {"label": "K3",    "matrix": [0, 2],  "x": 3, "y": 0},
+                {"label": "K4",    "matrix": [0, 3],  "x": 1, "y": 1},
+                {"label": "K5",    "matrix": [0, 4],  "x": 2, "y": 1},
+                {"label": "K6",    "matrix": [0, 5],  "x": 3, "y": 1},
+                {"label": "K7",    "matrix": [0, 6],  "x": 1, "y": 2},
+                {"label": "K8",    "matrix": [0, 7],  "x": 2, "y": 2},
+                {"label": "K9",    "matrix": [0, 8],  "x": 3, "y": 2},
+                {"label": "K10",   "matrix": [0, 9],  "x": 1, "y": 3},
+                {"label": "K11",   "matrix": [0, 10], "x": 2, "y": 3},
+                {"label": "K12",   "matrix": [0, 11], "x": 3, "y": 3},
+                {"label": "K13",   "matrix": [0, 12], "x": 0, "y": 0.75},
+                {"label": "K14",   "matrix": [0, 13], "x": 0, "y": 1.75},
+                {"label": "K15",   "matrix": [0, 14], "x": 0, "y": 2.75},
+                {"label": "T2",    "matrix": [0, 15], "x": 4.25, "y": 1.5},
+                {"label": "Push",  "matrix": [0, 16], "x": 4.25, "y": 3.5}
+            ]
+        }
+    }
+}
