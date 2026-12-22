@@ -8,14 +8,14 @@
     "usb": {
         "vid": "0xFEED",
         "pid": "0x5301",
-        "device_version": "0.9.6"
+        "device_version": "0.9.7"
     },
     "features": {
         "bootmagic": true,
         "extrakey": true,
         "nkro": false
     },
-    "debounce": 5,
+    "debounce": 10,
     "build": {
         "debounce_type": "sym_eager_pk"
     },

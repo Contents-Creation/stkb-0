@@ -4803,7 +4803,7 @@
       get km() { return this.kms[this.pf.active]; }
       get s() { return this.ss[this.pf.active]; }
       async protocol() { return 0x0D; }
-      async firmware() { return 0x000906; }
+      async firmware() { return 0x000907; }
       async getKey(c, layer = this.pf.active) { return this.kms[layer][c]; }
       async setKey(c, v, layer = this.pf.active) { this.kms[layer][c] = v; }
       async macroSize() { return 3800; }
