@@ -2042,8 +2042,7 @@
 
     .pad text {
       font: 600 10px var(--font);
-      fill: #fff;
-      filter: drop-shadow(0 .3px 1px rgba(0, 0, 0, .35));
+      fill: var(--label3);
       text-anchor: middle;
       dominant-baseline: central;
       transform-box: fill-box;
@@ -2053,6 +2052,7 @@
 
     /* 入力したキーは少し大きくなる(はずんで大きくなり、戻すとすっと戻る) */
     .pad text.on-key {
+      fill: #fff;
       transform: scale(1.3);
       filter: drop-shadow(0 0 2px var(--accent)) drop-shadow(0 0 1px var(--accent));
     }
