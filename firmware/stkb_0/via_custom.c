@@ -114,6 +114,8 @@ static void get_value(uint8_t id, uint8_t *v, uint8_t room) {
             v[8] = stick_get_mode();
             v[9] = (settings_calib()->valid ? 1 : 0) | (stick_calibrating() ? 2 : 0);
             v[10] = settings_profiles()->active; // v0.9から
+            put16(&v[11], stick_get_pos(0));     // v0.9.8から:倒した位置(遊びをかける前)
+            put16(&v[13], stick_get_pos(1));
             break;
         }
         case id_stkb_profile: v[0] = settings_profiles()->active; break;

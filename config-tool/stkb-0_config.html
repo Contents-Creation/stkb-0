@@ -4836,7 +4836,7 @@
       get km() { return this.kms[this.pf.active]; }
       get s() { return this.ss[this.pf.active]; }
       async protocol() { return 0x0D; }
-      async firmware() { return 0x000907; }
+      async firmware() { return 0x000908; }
       async getKey(c, layer = this.pf.active) { return this.kms[layer][c]; }
       async setKey(c, v, layer = this.pf.active) { this.kms[layer][c] = v; }
       async macroSize() { return 3800; }
@@ -4849,7 +4849,8 @@
         if (id === ID.live) {
           const ph = (performance.now() - this.t0) / 1000, r = this.calib ? 1000 : Math.max(0, Math.sin(ph * .8)) * 850;
           const x = Math.round(Math.cos(ph * 1.4) * r), y = Math.round(Math.sin(ph * 1.4) * r), w = v => [(v >> 8) & 255, v & 255];
-          return new Uint8Array([...w(2048 + x), ...w(2048 + y), ...w(x), ...w(y), s.mode, this.calValid | (this.calib ? 2 : 0), this.pf.active]);
+          const dz = s.mode === 1 ? 0 : s.deadzone * 10, m = Math.hypot(x, y), k = m > dz ? (m - dz) / (1000 - dz) * 1000 / m : 0; // 出力は反応しない範囲の外で0から
+          return new Uint8Array([...w(2048 + x), ...w(2048 + y), ...w(Math.round(x * k)), ...w(Math.round(y * k)), s.mode, this.calValid | (this.calib ? 2 : 0), this.pf.active, ...w(x), ...w(y)]);
         }
         const P = this.pf;
         if (id === ID.profile) return new Uint8Array([P.active]);
@@ -5977,7 +5978,8 @@
     });
     let liveTimer = null, kbOn = false;
     const s16 = (a, b) => { const n = (a << 8) | b; return n & 0x8000 ? n - 0x10000 : n; };
-    async function readLive() { const v = await st.link.get(ID.live); return { ox: s16(v[4], v[5]), oy: s16(v[6], v[7]), mode: v[8], calib: !!(v[9] & 2) }; }
+    async function readLive() { const v = await st.link.get(ID.live); return { ox: s16(v[4], v[5]), oy: s16(v[6], v[7]), mode: v[8], calib: !!(v[9] & 2), px: s16(v[11], v[12]), py: s16(v[13], v[14]) }; }
+    const hasPos = () => st.demo || st.fw >= 0x000908; // v0.9.8から、遊びをかける前の倒した位置も届く
     function startLive() {
       if (liveTimer || !st.link || !hasCustom()) return;
       const tick = async () => {
@@ -5990,11 +5992,12 @@
           // キーボードモード:入力位置を越えたら入力、解除位置より戻したら解除(本体と同じ)
           if (L.mode !== 1) kbOn = false; else if (mag >= st.stick.wasdOn) kbOn = true; else if (mag < st.stick.wasdOff) kbOn = false;
           const on = L.mode === 1 && kbOn;
-          // ゲームパッド・マウス:本体の出力は反応しない範囲の外で0から始まるので、点は反応しない範囲の縁から外に描く
+          // ゲームパッド・マウス:点は倒した位置(v0.9.8から)、色は出力があるとき。古いファームは出力しか届かないので、反応しない範囲の縁から外に描く
           let px = L.ox / 20, py = L.oy / 20, active = on;
           if (L.mode !== 1) {
             active = mag > 0.5;
-            if (active) { const dz = st.stick.deadzone / 100, k = (dz + (1 - dz) * Math.min(1, mag / 100)) * 50 / Math.hypot(px, py); px *= k; py *= k; }
+            if (hasPos()) { px = L.px / 20; py = L.py / 20; } // 反応しない範囲の中でも、倒した位置そのものに描く
+            else if (active) { const dz = st.stick.deadzone / 100, k = (dz + (1 - dz) * Math.min(1, mag / 100)) * 50 / Math.hypot(px, py); px *= k; py *= k; }
           }
           $("#padPt").setAttribute("cx", px); $("#padPt").setAttribute("cy", py); $("#padPt").classList.toggle("act", active);
           const d = Math.round(((Math.atan2(L.ox, -L.oy) * 180 / Math.PI + 360) % 360) / 45) % 8;

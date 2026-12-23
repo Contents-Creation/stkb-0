@@ -59,4 +59,4 @@
 #define DYNAMIC_KEYMAP_MACRO_DELAY 10     // マクロの手順と手順の間(ms)
 
 /* ---- ファームの版(設定画面に表示する。0x00MMmmpp = 版 MM.mm.pp)。keyboard.jsonのdevice_versionとそろえる ---- */
-#define VIA_FIRMWARE_VERSION 0x00000907   // v0.9.7
+#define VIA_FIRMWARE_VERSION 0x00000908   // v0.9.8

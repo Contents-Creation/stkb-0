@@ -32,6 +32,7 @@ bool    stick_calibrating(void);
 void    stick_calib_clear(void);
 int16_t stick_get_raw(uint8_t a); // ADCの値(12bit)
 int16_t stick_get_out(uint8_t a); // 遊び処理後 -1000〜1000
+int16_t stick_get_pos(uint8_t a); // 倒した位置(遊びをかける前) -1000〜1000
 
 void stkb_settings_changed(void); // 保存された設定が変わったら呼ぶ(スティックとLEDに反映)
 

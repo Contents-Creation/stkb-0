@@ -35,6 +35,7 @@ static int32_t     span_pos[2], span_neg[2]; // 中心から最大まで(12bit�
 static int32_t     filt16[2];                // 平滑化した値×16
 static int32_t     raw_last[2];
 static int16_t     out[2];                   // 出力 -1000〜1000(上・左がマイナス)。WASDのときは倒した量そのもの
+static int16_t     pos[2];                   // 倒した位置 -1000〜1000(好みの反転のあと、遊びをかける前。設定画面の表示用)
 static int8_t      wasd_dir = -1;            // -1=なし, 0=上 から時計回りに0〜7
 static uint16_t    last_ms;
 static float       mouse_acc[2];             // マウス:1点に満たない動きをためておく
@@ -284,10 +285,11 @@ void stick_task(void) {
     float mag = sqrtf((float)(n[0] * n[0] + n[1] * n[1]));
     if (mode == STICK_MODE_WASD) {
         // 倒した量と向きそのもの(入力位置・解除位置はこの量で判定する)
-        for (int a = 0; a < 2; a++) out[a] = (int16_t)(n[a] > FULL ? FULL : n[a] < -FULL ? -FULL : n[a]);
+        for (int a = 0; a < 2; a++) out[a] = pos[a] = (int16_t)(n[a] > FULL ? FULL : n[a] < -FULL ? -FULL : n[a]);
         if (!calibrating) wasd_update(mag);
     } else {
         for (int a = 0; a < 2; a++) if (uinvert[a]) n[a] = -n[a];
+        for (int a = 0; a < 2; a++) pos[a] = (int16_t)(n[a] > FULL ? FULL : n[a] < -FULL ? -FULL : n[a]);
 
         // 遊び(円形)。遊びの外側を0〜100%に引き伸ばす
         float om = 0;
@@ -355,4 +357,8 @@ int16_t stick_get_raw(uint8_t a) {
 
 int16_t stick_get_out(uint8_t a) {
     return out[a];
+}
+
+int16_t stick_get_pos(uint8_t a) {
+    return pos[a];
 }
