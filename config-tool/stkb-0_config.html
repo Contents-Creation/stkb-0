@@ -1863,6 +1863,8 @@
     #dlgKey.wasd,
     #dlgCal.wasd,
     .pad .on,
+    .pad .off,
+    .pad.wasd .area,
     .pad text,
     .pad.wasd .pt {
       --accent: var(--wasd);
@@ -1877,6 +1879,7 @@
     .choice[data-v="2"],
     #feelGroup.mouse,
     #dlgCal.mouse,
+    .pad.mouse .area,
     .pad.mouse .pt {
       --accent: var(--mouse);
       --accent-hover: var(--mouse-hover);
@@ -2004,15 +2007,36 @@
       fill: var(--fill);
     }
 
+    /* 入力される範囲を薄く塗る(ゲームパッド・マウス=反応しない範囲の外、キーボード=入力位置の外) */
+    .pad .area {
+      fill: var(--accent);
+      opacity: .13;
+    }
+
+    /* キーボードモード:入力位置は細い線、解除位置は点線 */
     .pad .on {
       fill: none;
       stroke: var(--accent);
-      stroke-dasharray: 4 4;
+      stroke-width: .8;
+      opacity: .55;
+    }
+
+    .pad .off {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: .8;
+      stroke-dasharray: 2.5 2.5;
       opacity: .6;
     }
 
     .pad .pt {
       fill: var(--accent);
+      transition: fill .12s;
+    }
+
+    /* 動かして確かめる円の点:入力される範囲にあるときだけ色を付ける */
+    .live .pad .pt:not(.act) {
+      fill: var(--label3);
     }
 
     .pad text {
@@ -2029,6 +2053,7 @@
     .pad text.on-key {
       fill: var(--accent);
       transform: scale(1.3);
+      filter: drop-shadow(0 0 2.5px var(--accent));
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -4100,8 +4125,10 @@
       <div class="live">
         <svg class="pad" viewBox="-60 -60 120 120" aria-hidden="true">
           <circle class="ring" r="50" />
+          <path class="area" id="padAct" fill-rule="evenodd" d="" />
           <circle class="zone" id="padZone" r="7.5" />
           <circle class="on" id="padOn" r="22.5" />
+          <circle class="off" id="padOff" r="16.5" />
           <text id="padU" x="0" y="-42">W</text><text id="padL" x="-42" y="0">A</text><text id="padD" x="0"
             y="42">S</text><text id="padR" x="42" y="0">D</text>
           <circle class="pt" id="padPt" r="6" />
@@ -5804,7 +5831,9 @@
       $("#feelGroup").hidden = s.mode === 1;
       $("#padZone").style.display = s.mode === 1 ? "none" : "";
       $("#wasdKeys").innerHTML = [["u", "dirU"], ["l", "dirL"], ["d", "dirD"], ["r", "dirR"]].map(([c, k], i) => `<button class="${c}${s.keys[i] ? (s.keys[i] !== DEFAULT_STICK.keys[i] ? " custom" : "") : " none"}${wasdLabel(s.keys[i]).length > 5 ? " sm" : ""}" data-i="${i}" title="${esc(t(k) + ":" + (s.keys[i] ? labelOf(s.keys[i]) : t("noneLong")))}">${esc(wasdLabel(s.keys[i]))}</button>`).join("");
-      $("#padZone").setAttribute("r", s.deadzone / 2); $("#padOn").setAttribute("r", s.wasdOn / 2);
+      $("#padZone").setAttribute("r", s.deadzone / 2); $("#padOn").setAttribute("r", s.wasdOn / 2); $("#padOff").setAttribute("r", s.wasdOff / 2);
+      { const ri = (s.mode === 1 ? s.wasdOn : s.deadzone) / 2, c = rr => `M0,${-rr}A${rr},${rr} 0 1,1 0,${rr}A${rr},${rr} 0 1,1 0,${-rr}Z`;
+        $("#padAct").setAttribute("d", c(50) + (ri > 0 ? c(ri) : "")); }
       ["U", "L", "D", "R"].forEach((d, i) => {
         const el = $("#pad" + d); const lb = s.keys[i] ? wasdLabel(s.keys[i]) : ""; el.textContent = lb;
         // 長い名前(Shift+Win など)は小さくして、円からはみ出さないように
@@ -5812,7 +5841,7 @@
         const maxW = i === 1 || i === 3 ? 28 : 64;
         if (lb.length > (i === 1 || i === 3 ? 4 : 10)) { el.setAttribute("textLength", maxW); el.setAttribute("lengthAdjust", "spacingAndGlyphs"); } else el.removeAttribute("textLength"); el.style.display = s.mode === 1 ? "" : "none";
       });
-      $("#padOn").style.display = s.mode === 1 ? "" : "none";
+      $("#padOn").style.display = $("#padOff").style.display = s.mode === 1 ? "" : "none";
       $(".live .pad").classList.toggle("wasd", s.mode === 1);  // キーとしてのときは点も緑
       $(".live .pad").classList.toggle("mouse", s.mode === 2); // マウスとしてのときは紫
       $("#feelGroup").classList.toggle("mouse", s.mode === 2); // マウスモードのときは、スライダー・トグルも紫
@@ -5940,7 +5969,7 @@
       st.calMsg = ok ? { k: "ok", t: t("calSaved") } : { k: "bad", t: t("calFailed") };
       trail = []; renderCal(); if (ok) markSaved();
     });
-    let liveTimer = null;
+    let liveTimer = null, kbOn = false;
     const s16 = (a, b) => { const n = (a << 8) | b; return n & 0x8000 ? n - 0x10000 : n; };
     async function readLive() { const v = await st.link.get(ID.live); return { ox: s16(v[4], v[5]), oy: s16(v[6], v[7]), mode: v[8], calib: !!(v[9] & 2) }; }
     function startLive() {
@@ -5949,10 +5978,19 @@
         if (!st.link) return stopLive();
         try {
           const L = await readLive();
-          $("#padPt").setAttribute("cx", L.ox / 20); $("#padPt").setAttribute("cy", L.oy / 20);
           if (L.mode !== st.stick.mode) { st.stick.mode = L.mode; renderStick(); }
           if (L.calib !== st.calib && !$("#dlgCal").open) { st.calib = L.calib; renderCal(); }
-          const mag = Math.hypot(L.ox, L.oy) / 10, on = L.mode === 1 && mag >= st.stick.wasdOn;
+          const mag = Math.hypot(L.ox, L.oy) / 10;
+          // キーボードモード:入力位置を越えたら入力、解除位置より戻したら解除(本体と同じ)
+          if (L.mode !== 1) kbOn = false; else if (mag >= st.stick.wasdOn) kbOn = true; else if (mag < st.stick.wasdOff) kbOn = false;
+          const on = L.mode === 1 && kbOn;
+          // ゲームパッド・マウス:本体の出力は反応しない範囲の外で0から始まるので、点は反応しない範囲の縁から外に描く
+          let px = L.ox / 20, py = L.oy / 20, active = on;
+          if (L.mode !== 1) {
+            active = mag > 0.5;
+            if (active) { const dz = st.stick.deadzone / 100, k = (dz + (1 - dz) * Math.min(1, mag / 100)) * 50 / Math.hypot(px, py); px *= k; py *= k; }
+          }
+          $("#padPt").setAttribute("cx", px); $("#padPt").setAttribute("cy", py); $("#padPt").classList.toggle("act", active);
           const d = Math.round(((Math.atan2(L.ox, -L.oy) * 180 / Math.PI + 360) % 360) / 45) % 8;
           const act = on ? { U: [7, 0, 1].includes(d), R: [1, 2, 3].includes(d), D: [3, 4, 5].includes(d), L: [5, 6, 7].includes(d) } : {};
           ["U", "L", "D", "R"].forEach(k => $("#pad" + k).classList.toggle("on-key", !!act[k]));
