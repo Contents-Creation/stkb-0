@@ -2003,8 +2003,9 @@
       stroke: var(--sep);
     }
 
+    /* 入力されない範囲は、円の地と同じ白(ダークは円の地の色)にそろえる */
     .pad .zone {
-      fill: var(--fill);
+      fill: var(--surface);
     }
 
     /* 入力される範囲を薄く塗る(ゲームパッド・マウス=反応しない範囲の外、キーボード=入力位置の外) */
@@ -2042,6 +2043,10 @@
     .pad text {
       font: 600 10px var(--font);
       fill: var(--label3);
+      stroke: var(--surface);
+      stroke-width: 1.3px;
+      stroke-linejoin: round;
+      paint-order: stroke;
       text-anchor: middle;
       dominant-baseline: central;
       transform-box: fill-box;
@@ -4129,9 +4134,10 @@
           <circle class="zone" id="padZone" r="7.5" />
           <circle class="on" id="padOn" r="22.5" />
           <circle class="off" id="padOff" r="16.5" />
+          <circle class="pt" id="padPt" r="6" />
+          <!-- 文字は点より手前に。縁取りで、点と重なっても読めるように -->
           <text id="padU" x="0" y="-42">W</text><text id="padL" x="-42" y="0">A</text><text id="padD" x="0"
             y="42">S</text><text id="padR" x="42" y="0">D</text>
-          <circle class="pt" id="padPt" r="6" />
         </svg>
         <div class="txt"><b data-i18n="liveT"></b><span data-i18n="liveSub"></span></div>
         <div class="live-val" id="liveVal" aria-live="off"></div>
