@@ -3611,6 +3611,15 @@
       gap: 10px;
     }
 
+    /* ボタンの間と4の後ろに「>」(切り替わる順。4の次は1に戻る) */
+    .pf-sep {
+      width: 12px;
+      height: 12px;
+      margin: 0 -2px;
+      align-self: center;
+      color: var(--label3);
+    }
+
     .pf-use {
       display: inline-flex;
       align-items: center;
@@ -5095,7 +5104,7 @@
         <div class="group"><div class="row col" style="align-items:center">${seg("segMethod", [[0, t("pmKey")], [1, t("pmCombo")], [2, t("pmHold")]], p.method)}
           <div class="pf-panel">${panel}</div></div></div>
         <div class="group-title">${esc(t("pfCount"))}</div>
-        <div class="group"><div class="row col"><div class="desc">${esc(t("pfCountDesc"))}</div><div class="pf-uses" id="segCycle">${[0, 1, 2, 3].map(i => `<button class="pf-use" data-v="${i}" aria-pressed="${!!(p.cycle & (1 << i))}"><i class="prof-dot" style="--pc:${profCss(i)}"></i>${i + 1}</button>`).join("")}</div></div></div>
+        <div class="group"><div class="row col"><div class="desc">${esc(t("pfCountDesc"))}</div><div class="pf-uses" id="segCycle">${[0, 1, 2, 3].map(i => `<button class="pf-use" data-v="${i}" aria-pressed="${!!(p.cycle & (1 << i))}"><i class="prof-dot" style="--pc:${profCss(i)}"></i>${i + 1}</button><svg class="pf-sep" aria-hidden="true"><use href="#i-chev"/></svg>`).join("")}</div></div></div>
         <div class="group-title">${esc(t("pfLamp"))}</div>
         <div class="group">${lamps}<div class="row col"><div class="desc">${esc(t("lampByStickDesc"))}<br>${esc(t("lampNote"))}</div></div></div>
         <div class="group-title">${esc(t("pfCopy"))}</div>
