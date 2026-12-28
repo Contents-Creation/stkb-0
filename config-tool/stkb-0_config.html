@@ -4271,6 +4271,9 @@
           <div class="slider-line"><input type="range" id="rLed" min="0" max="255"><span class="val" id="vLed"></span>
           </div>
         </div>
+        <div class="row">
+          <div class="grow" data-i18n="i_cal"></div><span class="val" id="vCal"></span>
+        </div>
       </div>
       <div class="group-title" data-i18n="g_file"></div>
       <div class="group">
@@ -4292,7 +4295,7 @@
         </div>
       </div>
       <div class="group-title" data-i18n="g_info"></div>
-      <!-- 情報:ファームの版(古ければダウンロード)のすぐ下に「更新モードにする」、その下にスティックの調整(中身は描き直すが、このボタンは残して付け直す) -->
+      <!-- 情報:ファームの版(古ければダウンロード)のすぐ下に「更新モードにする」(中身は描き直すが、このボタンは残して一番下に付け直す) -->
       <div class="group" id="gInfo">
         <div class="row click" id="btnBoot">
           <div class="grow">
@@ -6226,9 +6229,9 @@
       const fw = st.fw ? `v${fwStr(st.fw)}${st.fw >= FW_LATEST ? t("i_latest") : ""}${st.demo ? " (demo)" : ""}` : "—";
       const dl = on && st.fw && st.fw < FW_LATEST ? `<div class="row fw-dl"><a class="btn compact raised" href="${FW_URL}" download="stkb-0_fw-via.uf2">${esc(t("dlFw", { v: fwStr(FW_LATEST) }))}</a></div>` : "";
       const boot = $("#btnBoot");
-      $("#gInfo").innerHTML = `<div class="about">${deviceSVG("show", "mini")}<div><svg class="logo-mark" role="img" aria-label="STKB"><use href="#logo-mark" /></svg><span>STKB-0</span></div></div><div class="row"><div class="grow">${esc(t("i_fw"))}</div><span class="val">${esc(fw)}</span></div>${dl}
-    <div class="row" id="rowCal"><div class="grow">${esc(t("i_cal"))}</div><span class="val">${esc(on ? (st.calValid ? t("i_cal_ok") : t("i_cal_no")) : "—")}</span></div>`;
-      $("#rowCal").before(boot); // 更新モードは版(とダウンロード)のすぐ下、調整の上
+      $("#gInfo").innerHTML = `<div class="about">${deviceSVG("show", "mini")}<div><svg class="logo-mark" role="img" aria-label="STKB"><use href="#logo-mark" /></svg><span>STKB-0</span></div></div><div class="row"><div class="grow">${esc(t("i_fw"))}</div><span class="val">${esc(fw)}</span></div>${dl}`;
+      $("#gInfo").append(boot); // 更新モードは版(とダウンロード)のすぐ下
+      $("#vCal").textContent = on ? (st.calValid ? t("i_cal_ok") : t("i_cal_no")) : "—";
     }
     $("#btnSettings").addEventListener("click", () => $("#dlgSettings").showModal());
     $("#btnTest").addEventListener("click", () => { if (!st.link) return toast(t("needConnect"), "error"); renderTest(); $("#dlgTest").showModal(); testBegin(); startTest(); });
