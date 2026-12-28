@@ -224,8 +224,6 @@
       color: var(--label2);
     }
 
-    .fw-dl { padding-top: 0; }
-    .fw-dl a { text-decoration: none; color: var(--accent); }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -469,6 +467,11 @@
       height: .5px;
       background: var(--sep);
     }
+
+    /* 古いファームのときの「ダウンロード」:版の行の続きなので、間に線を引かない */
+    .row.fw-dl { padding-top: 0; min-height: 0; }
+    .row.fw-dl::before { display: none; }
+    .fw-dl a { text-decoration: none; color: var(--accent); }
 
     .row .grow {
       flex: 1;
@@ -4456,7 +4459,7 @@
         g_device: "本体", led: "ランプの明るさ", ledDesc: "0にするとランプは消えます。",
         g_file: "設定ファイル", exportBtn: "設定ファイルをエクスポート", importBtn: "設定ファイルをインポート",
         g_trouble: "困ったとき", resetBtn: "すべての設定を初期値に戻す", resetDesc: "キー・マクロ・スティック・ランプ・プロファイルの切り替えの設定が元に戻り、プロファイル1になります。スティックの調整は残ります。",
-        bootBtn: "更新モードにする", bootDesc: "最新のファームウェアをダウンロードしてから押し、出てきた「RPI-RP2」ドライブにドラッグ＆ドロップしてください。設定は消えません。", i_latest: "（最新）", dlFw: "最新のファームウェア（v{v}）をダウンロード",
+        bootBtn: "更新モードにする", bootDesc: "最新のファームウェアをダウンロードしてから押し、出てきた「RPI-RP2」ドライブにドラッグ＆ドロップしてください。設定は消えません。", i_latest: "（最新）", dlFw: "最新のファームウェアをダウンロード（v{v}）",
         g_info: "情報", i_fw: "ファームウェア", i_cal: "スティックの調整", i_cal_ok: "調整済み", i_cal_no: "未調整", disconnect: "接続を切る",
         resetQ: "すべての設定を初期値に戻しますか?", resetQBody: "キー・マクロ・スティック・ランプ・プロファイルの切り替えの設定が元に戻り、プロファイル1になります。スティックの調整は残ります。心配なら、先に「設定ファイルをエクスポート」で残しておいてください。", resetOk: "戻す", resetDone: "すべての設定を初期値に戻しました",
         bootQ: "更新モードにしますか？", bootQBody: "本体は一旦切れて、「RPI-RP2」というドライブが出ます。そこに更新ファイル（.uf2）をコピーすると、自動で元に戻ります。キャンセルするときはUSBを挿し直してください。", bootOk: "更新モードにする", bootDone: "ダウンロードしたファイル（.uf2）を「RPI-RP2」ドライブにドラッグ＆ドロップしてください",
