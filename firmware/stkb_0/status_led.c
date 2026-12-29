@@ -7,6 +7,7 @@
 #define SCALE(c) ((uint8_t)(((uint16_t)(c) * settings_prefs()->led_brightness) / 255))
 
 static bool led_ready = false;
+static bool led_hold  = false; // 書き込みモード直前の赤は、送り直しで上書きしない
 
 // 書き込みモードの待ち時間と通常起動の両方から呼ばれるので、初期化は1回だけ
 void status_led_init(void) {
@@ -32,17 +33,23 @@ void status_led_boot_blink(bool on) {
 
 // 書き込みモード直前:赤
 void status_led_boot_enter(void) {
+    led_hold = true;
     set_color(255, 0, 0);
 }
 
-// 調整中は点滅
+// 調整中は点滅。それ以外は、今の色を一定の間隔で送り直す(ランプの表示を保つため)
 void status_led_task(void) {
-    static uint16_t last;
+    static uint16_t last, refresh;
     static bool     blinking = false, on = false;
+    if (led_hold) return;
     if (!stick_calibrating()) {
         if (blinking) {
             blinking = false;
             status_led_update();
+            refresh = timer_read();
+        } else if (timer_elapsed(refresh) >= STATUS_LED_REFRESH_MS) {
+            refresh = timer_read();
+            status_led_update_color();
         }
         return;
     }

@@ -6004,7 +6004,7 @@
     const s16 = (a, b) => { const n = (a << 8) | b; return n & 0x8000 ? n - 0x10000 : n; };
     async function readLive() { const v = await st.link.get(ID.live); return { ox: s16(v[4], v[5]), oy: s16(v[6], v[7]), mode: v[8], calib: !!(v[9] & 2), px: s16(v[11], v[12]), py: s16(v[13], v[14]) }; }
     // いま配っているファームの版(firmware/stkb-0_fw-via.uf2 と同じ。ファームの版を上げたらここも上げる)
-    const FW_LATEST = 0x000908;
+    const FW_LATEST = 0x000909;
     // GitHub Pages で開いているときは同じ場所から、ほか(保存したHTMLなど)は公開先から
     const FW_URL = location.hostname === "contents-creation.github.io" ? new URL("../firmware/stkb-0_fw-via.uf2", location.href).href : "https://contents-creation.github.io/stkb-0/firmware/stkb-0_fw-via.uf2";
     const fwStr = v => `${(v >> 16) & 255}.${(v >> 8) & 255}.${v & 255}`;

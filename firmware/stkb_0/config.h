@@ -34,6 +34,7 @@
 #define WS2812_LED_COUNT 1
 #define WS2812_PIO_USE_PIO1
 #define STATUS_LED_BRIGHTNESS_DEFAULT 40 // 0〜255(控えめ)
+#define STATUS_LED_REFRESH_MS 1000      // 今の色を送り直す間隔(ミリ秒)
 
 /* ---- 書き込みモード:K1+K12+T2を押したままUSBを挿し、5秒押し続ける(設定は消さない) ---- */
 #define BOOTMAGIC_ROW 0
@@ -59,4 +60,4 @@
 #define DYNAMIC_KEYMAP_MACRO_DELAY 10     // マクロの手順と手順の間(ms)
 
 /* ---- ファームの版(設定画面に表示する。0x00MMmmpp = 版 MM.mm.pp)。keyboard.jsonのdevice_versionとそろえる ---- */
-#define VIA_FIRMWARE_VERSION 0x00000908   // v0.9.8
+#define VIA_FIRMWARE_VERSION 0x00000909   // v0.9.9
